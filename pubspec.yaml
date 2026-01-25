@@ -1,4 +1,4 @@
-name: my_drone
+name: con_drone
 description: Drone–Controller Demo
 publish_to: "none"
 
@@ -10,11 +10,16 @@ dependencies:
     sdk: flutter
   camera: ^0.10.5+9
   network_info_plus: ^4.1.0
-  crypto: ^3.0.3
+  cryptography: ^2.7.0
   encrypt: ^5.0.3
+  crypto: ^3.0.3
   web_socket_channel: ^2.4.0
   image: ^4.0.17
 
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^2.0.0
 
 flutter:
   uses-material-design: true

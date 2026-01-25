@@ -3,7 +3,7 @@ import 'package:camera/camera.dart';
 import 'package:network_info_plus/network_info_plus.dart';
 import 'network/ws_server.dart';
 import 'streaming/frame_streamer.dart';
-
+import 'session/session_manager.dart';
 class DronePage extends StatefulWidget {
   const DronePage({super.key});
 
@@ -15,7 +15,8 @@ class _DronePageState extends State<DronePage> {
   CameraController? camera;
   final WsServer _server = WsServer();
   late final FrameStreamer _streamer;
-  
+
+
   String ip = "Detecting...";
   bool streaming = false;
   bool clientConnected = false;
@@ -23,7 +24,7 @@ class _DronePageState extends State<DronePage> {
   @override
   void initState() {
     super.initState();
-    _streamer = FrameStreamer(_server);
+    _streamer = FrameStreamer(_server, _server.session);
     _setupCallbacks();
     _initCamera();
     _loadIP();

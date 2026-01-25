@@ -32,7 +32,7 @@ class ImageUtils {
     final int uvRowStride = image.planes[1].bytesPerRow;
     final int? uvPixelStride = image.planes[1].bytesPerPixel;
 
-    final img.Image p_image = img.Image(width: width, height: height);
+    final img.Image processedImage = img.Image(width: width, height: height);
 
     for (int h = 0; h < height; h++) {
       final int uvRowStart = uvRowStride * (h >> 1);
@@ -54,13 +54,25 @@ class ImageUtils {
         int b = (y + (1.732446 * (u - 128))).round();
 
         // Clamp to 0-255
-        if (r < 0) r = 0; else if (r > 255) r = 255;
-        if (g < 0) g = 0; else if (g > 255) g = 255;
-        if (b < 0) b = 0; else if (b > 255) b = 255;
+        if (r < 0) {
+          r = 0;
+        } else if (r > 255) {
+          r = 255;
+        }
+        if (g < 0) {
+          g = 0;
+        } else if (g > 255) {
+          g = 255;
+        }
+        if (b < 0) {
+          b = 0;
+        } else if (b > 255) {
+          b = 255;
+        }
 
-        p_image.setPixelRgb(w, h, r, g, b);
+        processedImage.setPixelRgb(w, h, r, g, b);
       }
     }
-    return p_image;
+    return processedImage;
   }
 }
